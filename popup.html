@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>List Manager - Save Bookmark</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="logo-area">
+        <svg class="logo-svg" viewBox="0 0 512 512" width="24" height="24">
+          <rect width="512" height="512" rx="128" fill="url(#popupBgGrad)" />
+          <rect x="128" y="100" width="256" height="256" rx="24" fill="#ffffff" fill-opacity="0.2" transform="rotate(-6 256 228)" />
+          <rect x="112" y="112" width="288" height="288" rx="32" fill="#0f172a" stroke="#ffffff" stroke-width="6" stroke-opacity="0.15" />
+          <rect x="112" y="112" width="288" height="72" fill="url(#popupAccentGrad)" />
+          <rect x="144" y="216" width="36" height="24" rx="6" fill="#06b6d4" />
+          <rect x="196" y="222" width="168" height="12" rx="6" fill="#ffffff" />
+          <defs>
+            <linearGradient id="popupBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4f46e5" />
+              <stop offset="100%" stop-color="#06b6d4" />
+            </linearGradient>
+            <linearGradient id="popupAccentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#a855f7" />
+              <stop offset="100%" stop-color="#ec4899" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">List Manager</span>
+      </div>
+      <div class="shortcut-tip">Cmd+Shift+Y</div>
+    </header>
+
+    <!-- Body / Form -->
+    <main class="popup-body">
+      <!-- Success Message overlay -->
+      <div id="success-screen" class="success-screen hidden">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h3>Saved Successfully!</h3>
+        <p id="success-desc">Bookmark added to Quick Saves</p>
+      </div>
+
+      <div id="form-screen" class="form-screen">
+        <div class="form-group">
+          <label for="title-input">Title</label>
+          <input type="text" id="title-input" placeholder="Loading page title..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="url-input">URL</label>
+          <input type="url" id="url-input" placeholder="Loading page URL..." required readonly>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="page-select">Select Page</label>
+            <select id="page-select">
+              <!-- Dynamically populated -->
+            </select>
+          </div>
+
+          <div class="form-group flex-1">
+            <label for="board-select">Select Board</label>
+            <select id="board-select">
+              <!-- Dynamically populated -->
+            </select>
+          </div>
+        </div>
+
+        <button type="button" id="save-btn" class="save-btn">
+          <span>Add Bookmark</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

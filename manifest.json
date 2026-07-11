@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "List Manager",
+  "version": "1.0.0",
+  "description": "A beautiful, visual bookmark manager that organizes your links into elegant boards and pages.",
+  "permissions": [
+    "storage",
+    "bookmarks",
+    "tabs",
+    "activeTab",
+    "notifications",
+    "favicon"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "save-current-tab": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "MacCtrl+Shift+Y"
+      },
+      "description": "Save current tab to List Manager"
+    }
+  },
+  "icons": {
+    "16": "icons/icon.svg",
+    "32": "icons/icon.svg",
+    "48": "icons/icon.svg",
+    "128": "icons/icon.svg"
+  }
+}

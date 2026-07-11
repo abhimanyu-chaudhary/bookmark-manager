@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>List Manager - My Workspace</title>
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <!-- Custom Wallpaper Backdrop -->
+  <div id="wallpaper-backdrop" class="wallpaper-backdrop"></div>
+  <div class="glass-overlay"></div>
+
+  <!-- App Wrapper -->
+  <div class="app-wrapper">
+    
+    <!-- 1. TOP CAROUSEL NAVIGATION -->
+    <div class="top-nav-container">
+      <button id="slider-left-btn" class="slider-nav-btn" title="Scroll Left">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      
+      <div id="top-tabs-slider" class="top-tabs-slider">
+        <!-- Page category capsule tags dynamically populated here -->
+      </div>
+      
+      <button id="slider-right-btn" class="slider-nav-btn" title="Scroll Right">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+      
+      <button id="add-page-top-btn" class="add-page-top-btn" title="Add Category Page">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 2. GLOBAL SEARCH INTERACTIVE OVERLAY -->
+    <div id="search-overlay" class="search-overlay hidden">
+      <div class="search-box">
+        <svg class="search-overlay-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="global-search" placeholder="Search bookmarks by title or URL...">
+        <button id="search-close-btn" class="search-close-btn" title="Close Search">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. MAIN GRID VIEWPORT -->
+    <div class="boards-viewport">
+      <!-- Edit Title indicator area -->
+      <div class="page-header-title-row">
+        <h1 id="active-page-title" class="active-page-title" contenteditable="true" title="Double click to rename category page">Home</h1>
+        <span class="edit-indicator">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+        </span>
+      </div>
+
+      <div class="boards-grid" id="boards-grid">
+        <!-- Dynamically populated masonry boards -->
+      </div>
+    </div>
+
+    <!-- 4. RIGHT FLOATING CIRCULAR PANEL -->
+    <div class="right-floating-panel">
+      <button id="search-trigger-btn" class="floating-circle-btn" title="Search Workspace">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+      <button id="export-trigger-btn" class="floating-circle-btn" title="Backup Workspace JSON">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+      </button>
+      <button id="privacy-toggle-btn" class="floating-circle-btn" title="Privacy Mode (Blur Bookmarks)">
+        <!-- Eye open -->
+        <svg id="privacy-eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <!-- Eye slashed (hidden by default) -->
+        <svg id="privacy-eye-closed" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+          <line x1="1" y1="1" x2="23" y2="23"></line>
+        </svg>
+      </button>
+      <button id="add-board-btn" class="floating-circle-btn" title="Add Visual Board">
+        <!-- Grid layout plus -->
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="9"></rect>
+          <rect x="14" y="3" width="7" height="5"></rect>
+          <rect x="14" y="12" width="7" height="9"></rect>
+          <rect x="3" y="16" width="7" height="5"></rect>
+        </svg>
+      </button>
+      <button id="trash-trigger-btn" class="floating-circle-btn" title="Trash Bin">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+        </svg>
+      </button>
+      <button id="settings-trigger-btn" class="floating-circle-btn settings-glow-btn" title="List Manager Settings">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 5. BOTTOM LEFT WALLPAPER TRIGGER -->
+    <div class="bottom-left-panel">
+      <button id="wp-picker-trigger-btn" class="wallpaper-icon-btn" title="Choose Workspace Wallpaper">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: SETTINGS -->
+  <!-- ========================================== -->
+  <div id="settings-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Dashboard Settings</h2>
+        <button class="modal-close-btn" id="settings-close-btn">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-tabs">
+          <button class="tab-btn active" data-target="settings-tab-appearance">Appearance</button>
+          <button class="tab-btn" data-target="settings-tab-data">Data & Integration</button>
+        </div>
+
+        <!-- Tab 1: Appearance -->
+        <div id="settings-tab-appearance" class="tab-content">
+          <h3>Wallpapers & Themes</h3>
+          <p class="tab-subtitle">Personalize your List Manager background workspace.</p>
+          <div class="wallpaper-options-grid" id="wallpaper-picker">
+            <!-- Wallpapers options dynamically loaded -->
+          </div>
+
+          <div class="custom-wallpaper-input-container">
+            <label for="custom-wallpaper-url">Custom Image URL</label>
+            <div class="flex-row gap-8">
+              <input type="url" id="custom-wallpaper-url" placeholder="https://images.unsplash.com/photo-...">
+              <button id="apply-custom-wallpaper-btn" class="modal-primary-btn">Apply</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Data & Integration -->
+        <div id="settings-tab-data" class="tab-content hidden">
+          <div class="settings-section">
+            <h3>Chrome Bookmarks Import</h3>
+            <p class="tab-subtitle">Recursively import folders from your local browser bookmarks into boards inside List Manager.</p>
+            <button id="import-chrome-bookmarks-btn" class="modal-accent-btn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              <span>Import Chrome Bookmarks</span>
+            </button>
+          </div>
+
+          <hr class="modal-separator">
+
+          <div class="settings-section">
+            <h3>Backup Database (JSON)</h3>
+            <p class="tab-subtitle">Export or restore your visual pages and boards workspace config.</p>
+            <div class="flex-row gap-12">
+              <button id="export-json-btn" class="modal-primary-btn">
+                <span>Export config (.json)</span>
+              </button>
+              <button id="import-json-trigger" class="modal-secondary-btn">
+                <span>Restore config (.json)</span>
+              </button>
+              <input type="file" id="import-json-file" accept=".json" class="hidden">
+            </div>
+          </div>
+
+          <hr class="modal-separator">
+
+          <div class="settings-section">
+            <h3 class="danger-heading">Danger Zone</h3>
+            <p class="tab-subtitle">Permanently erase all bookmarks, pages, and customized boards. This cannot be undone.</p>
+            <button id="reset-data-btn" class="modal-danger-btn">Reset All Settings & Data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: TRASH BIN -->
+  <!-- ========================================== -->
+  <div id="trash-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Trash Bin</h2>
+        <button class="modal-close-btn" id="trash-close-btn">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="tab-subtitle">Restore or permanently delete items you have removed.</p>
+        <div class="trash-lists-wrapper">
+          <div class="trash-section">
+            <h4>Deleted Boards</h4>
+            <div class="trash-list" id="trash-boards-list">
+              <!-- Empty state or deleted boards -->
+            </div>
+          </div>
+          <div class="trash-section">
+            <h4>Deleted Bookmarks</h4>
+            <div class="trash-list" id="trash-bookmarks-list">
+              <!-- Empty state or deleted bookmarks -->
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="empty-trash-btn" class="modal-danger-btn">Empty Trash Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ADD / EDIT BOOKMARK DIALOG -->
+  <!-- ========================================== -->
+  <div id="bookmark-modal" class="modal-overlay hidden">
+    <div class="modal-card modal-small">
+      <div class="modal-header">
+        <h2 id="bookmark-modal-title">Add Bookmark</h2>
+        <button class="modal-close-btn" id="bookmark-close-btn">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="bookmark-modal-id">
+        <input type="hidden" id="bookmark-modal-board-id">
+        <div class="form-group">
+          <label for="bm-title-input">Title</label>
+          <input type="text" id="bm-title-input" placeholder="e.g. My Website" required>
+        </div>
+        <div class="form-group margin-top-12">
+          <label for="bm-url-input">URL</label>
+          <input type="url" id="bm-url-input" placeholder="e.g. https://example.com" required>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="bookmark-save-btn" class="modal-primary-btn">Save Bookmark</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ICON SELECTOR FOR PAGES (Keep for settings edit) -->
+  <!-- ========================================== -->
+  <div id="icon-modal" class="modal-overlay hidden">
+    <div class="modal-card modal-small">
+      <div class="modal-header">
+        <h2>Choose Page Icon</h2>
+        <button class="modal-close-btn" id="icon-close-btn">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="icon-selector-grid" id="icon-selector-grid">
+          <!-- Dynamically populated choice set -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="newtab.js"></script>
+</body>
+</html>
