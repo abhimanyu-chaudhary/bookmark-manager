@@ -236,14 +236,17 @@
     }
 
     footer {
-      margin-top: 72px;
+      margin-top: 84px;
       border-top: 1px solid var(--border);
-      padding: 28px 0 40px;
+      padding: 36px 24px 48px;
       font-size: 13px;
       color: var(--muted);
+    }
+    .footer-inner {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
     }
     footer a:hover { color: var(--text); }
@@ -352,9 +355,11 @@
     </section>
   </main>
 
-  <footer class="wrap">
-    <span>Built by <a href="https://selfmadeabhimanyu.com">Abhimanyu Chaudhary</a></span>
-    <span><a href="downloads/list-manager-v1.0.0.zip" download>Download v1.0.0 (.zip)</a> · <a href="https://github.com/abhimanyu-chaudhary/bookmark-manager" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Built by <a href="https://selfmadeabhimanyu.com/" target="_blank" rel="noopener noreferrer">Abhimanyu Chaudhary</a></span>
+      <span><a href="downloads/list-manager-v1.0.0.zip" download>Download v1.0.0 (.zip)</a> · <a href="https://github.com/abhimanyu-chaudhary/bookmark-manager" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
   </footer>
 
   <script>
