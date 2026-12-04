@@ -1,19 +1,35 @@
-# List Manager - Visual Bookmark Dashboard
+# List Manager — Visual Bookmark Dashboard
 
-List Manager is a premium, visual bookmark manager Chrome extension designed to transform your browser's **New Tab** page into a stunning, organized, and glassmorphic workspace. Inspired by visual category boards, it helps you structure your daily links and web workspace without the clutter of traditional browser lists.
+List Manager is a Manifest V3 Chrome extension that replaces your browser's **New Tab** page with organized, drag-and-drop bookmark boards.
+
+- **Live Showcase & Download:** [bookmarks.selfmadeabhimanyu.com](https://bookmarks.selfmadeabhimanyu.com)
+- **Standalone Browser Preview:** Open `newtab.html` directly in any browser (includes local storage polyfills).
+
+---
+
+## Screenshots
+
+### Masonry Boards Workspace
+![List Manager Dashboard](screenshots/dashboard.png)
+
+### One-Click Privacy Mode
+![List Manager Privacy Mode](screenshots/privacy-mode.png)
+
+### Toolbar Quick-Save Popup
+![List Manager Popup](screenshots/popup.png)
 
 ---
 
 ## Key Features
 
-- 📑 **Scrollable Page Categories**: Switch between workspaces (e.g. *Home*, *Dev & Code*, *Work*, *Daily*) using a sleek, top-horizontal scrollable capsule slider.
-- 🗂️ **Masonry Boards**: Links are grouped into visual card "boards" that pack dynamically using a masonry-style columns layout to save space.
-- 🛞 **Smooth Drag-and-Drop**: Rearrange links inside a board, move items between different boards, or drag entire boards to sort your categories.
-- ⚡ **Instant Quick Save Hotkey**: Capture active browser tabs instantly by hitting `Cmd+Shift+Y` (Mac) or `Ctrl+Shift+Y` (Windows/Linux) without breaking your flow.
-- 🖱️ **Context Menu integration**: Right-click anywhere on a webpage or a hyperlink and select *"Save page/link to List Manager"* to queue it to your dashboard.
-- 🔗 **Browser Bookmark Importer**: Import your existing Chrome bookmarks recursively. Folder structures are automatically mapped into new visual boards.
-- 👁️ **One-Click Privacy Mode**: Blur all link titles, domain tags, and favicon images with a single click—perfect for screen-sharing or presentation safety.
-- 💾 **Local-First & Offline Preview**: Powered by local browser storage. Includes mock polyfills so you can double-click and test the dashboard standalone in any web browser without even installing the extension!
+- **Workspace Pages:** Switch between categories (such as *Home*, *Dev & Code*, *Work*, and *Daily*) from the top bar.
+- **Masonry Boards:** Links group into visual cards that pack into columns automatically.
+- **Drag-and-Drop Sorting:** Reorder links inside a board, move links across boards, or rearrange boards.
+- **Quick-Save Hotkey:** Press `Cmd+Shift+Y` (Mac) or `Ctrl+Shift+Y` (Windows/Linux) to save the active tab.
+- **Right-Click Context Menu:** Save any page or link directly from Chrome's right-click menu.
+- **Chrome Bookmark Importer:** Import existing Chrome bookmark folders into boards.
+- **One-Click Privacy Mode:** Blur link titles, domains, and favicons when screen-sharing.
+- **Local-First Storage:** Everything stays in your browser with zero external servers or accounts.
 
 ---
 
@@ -21,56 +37,20 @@ List Manager is a premium, visual bookmark manager Chrome extension designed to 
 
 ```
 bookmark-manager/
-├── manifest.json       # Manifest V3 configurations & permissions
-├── background.js      # Service Worker (global keyboard shortcuts & context menus)
-├── popup.html         # Toolbar browser action popup (HTML)
-├── popup.css          # Glassmorphic popup styling
-├── popup.js           # popup interaction logic
-├── newtab.html        # Main dashboard page layout
-├── newtab.css         # Typography, HSL color variables, and masonry styles
-├── newtab.js          # Core app controller & storage drivers
-└── icons/
-    └── icon.svg       # Vector brand logo asset
+├── index.html          # Showcase landing page
+├── downloads/          # Packaged unpacked extension (.zip)
+├── screenshots/        # Dashboard, privacy mode, and popup screenshots
+├── manifest.json       # Chrome Manifest V3 config
+├── background.js       # Service worker (hotkeys & context menus)
+├── popup.html / .css / .js
+├── newtab.html / .css / .js
+└── icons/              # Brand SVG + MV3 PNG icons (16, 32, 48, 128)
 ```
 
 ---
 
-## Installation Guide (Local Developer Mode)
+## How to Install in Chrome (Developer Mode)
 
-Since this extension is in unpacked format, you can easily run it in your Google Chrome browser:
-
-1. **Clone or Download** this repository to your computer.
-2. Open **Google Chrome** and navigate to `chrome://extensions/` by typing it into the address bar.
-3. In the top-right corner of the Extensions page, toggle the **Developer mode** switch to **ON**.
-4. In the top-left, click the **Load unpacked** button.
-5. In the file explorer, select this workspace directory:
-   `.../bookmark-manager`
-6. The extension is now loaded! 
-   - Open a **New Tab** (`Cmd+T` or `Ctrl+T`) to see your dashboard.
-   - Click the jigsaw puzzle piece icon in Chrome's top toolbar, find **List Manager**, and click the Pin icon to keep it visible.
-
----
-
-## How to Use
-
-### 1. Adding a Bookmark
-* **From a New Tab**: Click the `+` icon on any Board header to open the dialog, or click the Add Board button (grid icon on the right floating bar) to create a new board.
-* **From the Toolbar Popup**: Click the pinned **List Manager** logo in the browser toolbar to save the current page, edit the title, and select the category page/board destination.
-* **Via Keyboard Shortcut**: Press `Cmd+Shift+Y` (Mac) or `Ctrl+Shift+Y` (Windows/Linux) to save the tab instantly into a board named *"Quick Saves"*.
-* **Via Right-Click**: Right-click on any webpage background or hyperlink and select *"Save to List Manager"*.
-
-### 2. Customizing Appearance
-* Click the **Settings Gear** (emerald green floating button on the bottom right) or the **Wallpaper Icon** (bottom-left) to select from curated linear/radial gradients, or input a custom high-resolution Unsplash image URL.
-
-### 3. Reordering Items
-* Drag any bookmark by clicking and holding the link title, then drop it into its new position or another board.
-* Drag any board card by clicking and holding the card header to rearrange columns.
-
-### 4. Backup & Restore
-* Under **Settings** -> **Data & Integration**, you can export a `.json` backup file of your entire database or import a backup config to restore it on another computer.
-
----
-
-## License
-
-This project is open-source and free to customize for your own personal dashboard requirements.
+1. Download **`downloads/list-manager-v1.0.0.zip`** (or clone this repo) and unzip it.
+2. Open **`chrome://extensions`** in Chrome and enable **Developer mode** (top right).
+3. Click **Load unpacked** and select the unzipped folder containing `manifest.json`.
